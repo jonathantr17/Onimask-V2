@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* ✅ Ajuste extra útil */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* 🔐 evita que se desborde horizontalmente */
+}
