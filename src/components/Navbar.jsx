@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Home, Shirt, BookOpen, ArrowRight, ShoppingCart, Instagram } from "lucide-react";
-import logo from "../assets/logos/log.png";
+import logo from "../assets/logos/logo.webp";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,10 +39,10 @@ export default function Navbar() {
           />
           <div className="flex flex-col justify-center -space-y-1 md:-space-y-1.5">
             <span className="text-lg md:text-2xl font-black tracking-tighter text-white uppercase italic group-hover:text-red-600 transition-colors">
-              Onimask
+              Japan
             </span>
             <span className="text-[7px] md:text-[10px] text-gray-500 tracking-[0.25em] font-bold uppercase">
-              Streetwear
+              streetwear
             </span>
           </div>
         </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3 md:gap-6 z-10">
           <div className="hidden md:flex items-center gap-5 border-r border-white/10 pr-6">
             <motion.a 
-              href="https://www.instagram.com/onimask_ec/" 
+              href="https://www.instagram.com/" 
               target="_blank" 
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1, color: "#ef4444" }} 

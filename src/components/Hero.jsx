@@ -1,4 +1,4 @@
-import logoOnimask from "../assets/logos/logo-onimask.png";
+import logoOnimask from "../assets/logos/logo.webp";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 

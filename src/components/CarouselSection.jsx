@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import ropas from "../assets/ropas.png";
-import gorras from "../assets/gorras.png";
-import zapatos from "../assets/zapatos.png";
+import ropas from "../assets/ropas.webp";
+import gorras from "../assets/gorras.webp";
+import zapatos from "../assets/zapatos.webp";
 
 const slides = [
   { id: 1, title: "Elige tu calzado", description: "Encuentra los mejores zapatos que combinan estilo y comodidad.", image: zapatos },

@@ -1,7 +1,7 @@
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
-import fondo from "../assets/unnamed.png";
+import fondo from "../assets/unnamed.webp";
 
 export default function NuestraHistoria() {
   const controls = useAnimation();
@@ -52,7 +52,7 @@ export default function NuestraHistoria() {
         </p>
 
         <p className="text-white leading-relaxed mb-4 text-base md:text-lg font-medium">
-          En Onimask, nuestra inspiración nace de la rica cultura japonesa, su simbolismo y estética minimalista. Fusionamos técnicas modernas de diseño con elementos tradicionales como el rojo vibrante y el negro profundo, colores que representan fuerza, pasión y misterio.
+          En Japan, nuestra inspiración nace de la rica cultura japonesa, su simbolismo y estética minimalista. Fusionamos técnicas modernas de diseño con elementos tradicionales como el rojo vibrante y el negro profundo, colores que representan fuerza, pasión y misterio.
         </p>
         <p className="text-white leading-relaxed mb-4 text-base md:text-lg font-medium">
           Cada prenda es creada para quienes desean expresar su identidad auténtica y destacar en cualquier lugar, llevando consigo un pedazo de la cultura nipona. Creemos en la calidad, el detalle y la conexión profunda entre moda y significado.

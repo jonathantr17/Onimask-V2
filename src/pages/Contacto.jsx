@@ -1,7 +1,7 @@
 // src/pages/Contacto.jsx
 import { FaInstagram, FaTiktok, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import { MapPin, Phone, Mail } from "lucide-react";
-import logoOnimask from "../assets/logos/logo-onimask.png";
+import logoOnimask from "../assets/logos/logo.webp";
 
 export default function Contacto() {
   return (
@@ -34,54 +34,17 @@ export default function Contacto() {
               </p>
             </div>
 
-            {/* Sucursales */}
-            <div className="space-y-8">
-              <div className="flex flex-col md:flex-row items-center gap-6 group">
-                <div className="w-full md:w-48 h-32 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/5 group-hover:border-red-600 transition-colors">
-                  <img
-                    src="https://via.placeholder.com/192x128?text=Quito+Norte"
-                    alt="Sucursal Quito Norte"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <div>
-                  <h4 className="text-xl font-black text-red-600 mb-2 italic tracking-tighter">
-                    Sucursal Quito Norte
-                  </h4>
-                  <p className="text-gray-400 font-medium">
-                    6 de Diciembre y Gaspar de Villaroel, Quito.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col md:flex-row items-center gap-6 group">
-                <div className="w-full md:w-48 h-32 bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-white/5 group-hover:border-red-600 transition-colors">
-                  <img
-                    src="https://via.placeholder.com/192x128?text=Sur"
-                    alt="Sucursal Sur"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <div>
-                  <h4 className="text-xl font-black text-red-600 mb-2 italic tracking-tighter">
-                    Sucursal Sur
-                  </h4>
-                  <p className="text-gray-400 font-medium">
-                    Centro Comercial Atahualpa, Quito.
-                  </p>
-                </div>
-              </div>
-            </div>
+         
 
             {/* Contacto Directo */}
             <div className="space-y-4 pt-4 border-t border-white/5 text-center md:text-left">
               <p className="flex items-center justify-center md:justify-start gap-3 text-gray-400 hover:text-white transition-all font-bold italic">
                 <Phone size={20} className="text-red-600" />
-                <span>0996635477‬</span>
+                <span>0996635377‬</span>
               </p>
               <p className="flex items-center justify-center md:justify-start gap-3 text-gray-400 hover:text-white transition-all font-bold italic">
                 <Mail size={20} className="text-red-600" />
-                <span>contacto@onimask.ec</span>
+                <span>contacto@japan.ec</span>
               </p>
             </div>
 
@@ -89,16 +52,16 @@ export default function Contacto() {
             <div className="text-center md:text-left">
               <h3 className="text-lg font-black text-white mb-6 italic tracking-widest">Síguenos</h3>
               <div className="flex justify-center md:justify-start gap-6 text-3xl">
-                <a href="https://www.instagram.com/onimask_ec/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
                   <FaInstagram />
                 </a>
-                <a href="https://www.tiktok.com/@onimask_ec" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
                   <FaTiktok />
                 </a>
-                <a href="https://www.facebook.com/onimaskEC" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
                   <FaFacebookF />
                 </a>
-                <a href="https://wa.me/593996635477" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
+                <a href="https://wa.me/593996645477" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-600 transition-all hover:-translate-y-1">
                   <FaWhatsapp />
                 </a>
               </div>
