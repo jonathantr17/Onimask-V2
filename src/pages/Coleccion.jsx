@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { db } from "../firebaseConfig";
 import { collection, getDocs } from "firebase/firestore";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronDown, ChevronUp, X, ShoppingCart } from "lucide-react";
+import { Search, ChevronDown, ChevronUp, X, ShoppingCart, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function Coleccion() {
   const [busqueda, setBusqueda] = useState("");
@@ -12,6 +13,7 @@ export default function Coleccion() {
   const [cargando, setCargando] = useState(true);
   const [productoSeleccionado, setProductoSeleccionado] = useState(null);
   const [mostrarBuscador, setMostrarBuscador] = useState(true);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     const cargarDatos = async () => {
@@ -52,7 +54,7 @@ export default function Coleccion() {
 
   // FUNCIÓN DE WHATSAPP LIMPIA
   const handleWhatsAppBuy = (producto) => {
-    const telefono = "593996635477"; 
+    const telefono = "593996635477";
     const mensaje = encodeURIComponent(
       `Hola Onimask. Me interesa comprar este producto: ` +
       `${producto.nombre} - Precio: $${producto.precio}. ` +
@@ -75,7 +77,7 @@ export default function Coleccion() {
       <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,_rgba(220,38,38,0.05)_0%,_transparent_50%)] pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row gap-8 relative z-10">
-        
+
         {/* SIDEBAR DE FILTROS */}
         <aside className="w-full md:w-72 flex flex-col gap-6">
           <div className="bg-zinc-950 border border-white/5 p-6 rounded-2xl shadow-2xl">
@@ -88,7 +90,7 @@ export default function Coleccion() {
 
             <AnimatePresence>
               {mostrarBuscador && (
-                <motion.div 
+                <motion.div
                   initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden flex flex-col gap-6"
                 >
@@ -110,18 +112,16 @@ export default function Coleccion() {
                         <button
                           key={cat}
                           onClick={() => setCategoriaSeleccionada(cat)}
-                          className={`group flex items-center justify-between px-4 py-3 rounded-xl border transition-all duration-300 ${
-                            categoriaSeleccionada.toLowerCase() === cat.toLowerCase()
-                              ? "bg-red-600 border-red-600 text-white shadow-[0_0_20px_rgba(220,38,38,0.2)]"
-                              : "bg-white/5 border-white/5 text-gray-400 hover:border-white/20"
-                          }`}
+                          className={`group flex items-center justify-between px-4 py-3 rounded-xl border transition-all duration-300 ${categoriaSeleccionada.toLowerCase() === cat.toLowerCase()
+                            ? "bg-red-600 border-red-600 text-white shadow-[0_0_20px_rgba(220,38,38,0.2)]"
+                            : "bg-white/5 border-white/5 text-gray-400 hover:border-white/20"
+                            }`}
                         >
                           <span className="font-black uppercase italic text-sm tracking-tighter">
                             {cat}
                           </span>
-                          <div className={`w-2 h-2 rounded-full transition-all ${
-                            categoriaSeleccionada.toLowerCase() === cat.toLowerCase() ? "bg-white scale-125" : "bg-white/10 group-hover:bg-red-600"
-                          }`} />
+                          <div className={`w-2 h-2 rounded-full transition-all ${categoriaSeleccionada.toLowerCase() === cat.toLowerCase() ? "bg-white scale-125" : "bg-white/10 group-hover:bg-red-600"
+                            }`} />
                         </button>
                       ))}
                     </div>
@@ -148,7 +148,7 @@ export default function Coleccion() {
               ))}
             </div>
           ) : productosFiltrados.length > 0 ? (
-            <motion.div 
+            <motion.div
               layout
               className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8"
             >
@@ -168,6 +168,7 @@ export default function Coleccion() {
                       <img
                         src={producto.imagenUrl}
                         alt={producto.nombre}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
@@ -196,21 +197,25 @@ export default function Coleccion() {
       {/* MODAL DE PRODUCTO (CON Z-INDEX 150) */}
       <AnimatePresence>
         {productoSeleccionado && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             // z-[150] para estar sobre el Navbar
             className="fixed inset-0 bg-black/95 backdrop-blur-xl flex justify-center items-center z-[150] p-4"
             onClick={() => setProductoSeleccionado(null)}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 50 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 50 }}
               onClick={(e) => e.stopPropagation()}
               className="bg-zinc-950 border border-white/10 rounded-[2.5rem] max-w-5xl w-full flex flex-col md:flex-row overflow-hidden relative shadow-[0_0_50px_rgba(255,0,0,0.1)] h-auto md:max-h-[90vh]"
             >
               <button onClick={() => setProductoSeleccionado(null)} className="absolute top-6 right-6 z-50 text-white/50 hover:text-red-600 transition-all text-4xl">&times;</button>
-              
+
               <div className="md:w-1/2 h-64 md:h-full">
-                <img src={productoSeleccionado.imagenUrl} className="w-full h-full object-cover" />
+                <img
+                  src={productoSeleccionado.imagenUrl}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
 
               <div className="md:w-1/2 p-8 md:p-14 flex flex-col text-white">
@@ -218,24 +223,32 @@ export default function Coleccion() {
                 <h3 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none mb-6">
                   {productoSeleccionado.nombre}
                 </h3>
-                
+
                 <div className="flex-grow overflow-y-auto mb-8 pr-2 custom-scrollbar">
                   <p className="text-gray-400 text-sm md:text-lg leading-relaxed italic">
                     {productoSeleccionado.descripcion}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-8 border-t border-white/5 mt-auto">
-                  <div>
-                    <p className="text-gray-500 text-[10px] uppercase font-black tracking-widest mb-1">Precio Actual</p>
-                    <p className="text-4xl md:text-6xl font-black text-white italic tracking-tighter">${productoSeleccionado.precio}</p>
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-white/5 mt-auto">
+                  <div className="w-full sm:w-auto">
+                    <p className="text-gray-500 text-[10px] uppercase font-black tracking-[0.2em] mb-1">Precio Unitario</p>
+                    <p className="text-5xl md:text-7xl font-black text-red-600 italic tracking-tighter leading-none">${productoSeleccionado.precio}</p>
                   </div>
-                  <button 
-                    onClick={() => handleWhatsAppBuy(productoSeleccionado)}
-                    className="bg-red-600 hover:bg-red-700 text-white px-8 md:px-12 py-4 md:py-6 rounded-2xl font-black uppercase italic tracking-widest shadow-xl shadow-red-900/20 flex items-center gap-3 transition-transform active:scale-95"
-                  >
-                    <ShoppingCart size={20} /> Comprar
-                  </button>
+                  <div className="flex gap-3 w-full sm:w-auto">
+                    <button
+                      onClick={() => addToCart(productoSeleccionado)}
+                      className="flex-1 sm:flex-none bg-white text-black px-6 py-4 rounded-2xl font-black uppercase italic tracking-widest transition-transform active:scale-95 flex items-center justify-center gap-2"
+                    >
+                      <Plus size={20} />
+                    </button>
+                    <button
+                      onClick={() => handleWhatsAppBuy(productoSeleccionado)}
+                      className="flex-1 sm:flex-none bg-red-600 hover:bg-red-700 text-white px-8 md:px-12 py-4 md:py-6 rounded-2xl font-black uppercase italic tracking-widest shadow-xl shadow-red-900/20 flex items-center gap-3 transition-transform active:scale-95"
+                    >
+                      <ShoppingCart size={20} /> Comprar
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -41,7 +41,7 @@ export default function OffersSlider() {
 
   return (
     <section className="relative w-full bg-black flex flex-col items-center py-20 overflow-hidden">
-      
+
       {/* TÍTULO SECCIÓN CON TIPOGRAFÍA ONIMASK */}
       <motion.h1
         initial={{ x: -100, opacity: 0 }}
@@ -75,6 +75,7 @@ export default function OffersSlider() {
                 <img
                   src={offers[currentIndex].imgUrl}
                   alt={offers[currentIndex].title}
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
 
@@ -87,12 +88,12 @@ export default function OffersSlider() {
                     <span className="text-red-600 font-black uppercase italic tracking-[0.3em] text-xs md:text-sm mb-4 block">
                       {offers[currentIndex].discount || "Oferta Especial"}
                     </span>
-                    
+
                     {/* NOMBRE DEL PRODUCTO CON TIPOGRAFÍA ONIMASK */}
                     <h2 className="text-4xl md:text-7xl font-black text-white leading-tight mb-6 uppercase italic tracking-tighter">
                       {offers[currentIndex].title}
                     </h2>
-                    
+
                     <div className="flex items-center gap-6 mb-8">
                       <span className="text-2xl md:text-4xl font-light text-gray-500 line-through">
                         ${(offers[currentIndex].price * 1.3).toFixed(0)}
@@ -141,26 +142,30 @@ export default function OffersSlider() {
       {/* Modal Ajustado */}
       <AnimatePresence>
         {offerSelected && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black/95 backdrop-blur-xl flex justify-center items-center z-[100] p-4"
             onClick={() => setOfferSelected(null)}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 50 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 50 }}
               onClick={(e) => e.stopPropagation()}
               className="bg-zinc-900 border border-white/10 rounded-[2rem] max-w-5xl w-full flex flex-col md:flex-row overflow-hidden relative shadow-2xl md:h-[550px]"
             >
               <button onClick={() => setOfferSelected(null)} className="absolute top-6 right-6 z-50 text-white/50 hover:text-red-600 transition text-4xl">&times;</button>
-              
+
               <div className="md:w-1/2 h-64 md:h-full">
-                <img src={offerSelected.imgUrl} className="w-full h-full object-cover" />
+                <img
+                  src={offerSelected.imgUrl}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
 
               <div className="md:w-1/2 p-8 md:p-12 flex flex-col text-white">
                 <span className="text-red-500 font-black italic tracking-widest mb-2 text-sm uppercase">{offerSelected.discount}</span>
                 <h3 className="text-3xl md:text-5xl font-black uppercase italic mb-6 tracking-tighter">{offerSelected.title}</h3>
-                
+
                 <div className="flex-grow overflow-y-auto pr-4 mb-8">
                   <p className="text-gray-400 leading-relaxed text-base md:text-lg">
                     {offerSelected.description || "Oferta exclusiva por tiempo limitado."}

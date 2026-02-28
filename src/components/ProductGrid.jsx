@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingCart, X } from "lucide-react";
+import { ShoppingCart, X, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function ProductGrid() {
   const [allProducts, setAllProducts] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const { addToCart } = useCart();
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -34,7 +36,7 @@ export default function ProductGrid() {
 
   // FUNCIÓN LIMPIA: Sin caracteres especiales para evitar errores de codificación
   const handleWhatsAppBuy = (product) => {
-    const telefono = "593996635477"; 
+    const telefono = "593996635477";
     const mensaje = encodeURIComponent(
       `Hola Onimask. Me interesa comprar este producto: ` +
       `${product.name} - Precio: $${product.price}. ` +
@@ -50,7 +52,7 @@ export default function ProductGrid() {
       </div>
 
       <div className="relative container mx-auto px-4">
-        <motion.h2 
+        <motion.h2
           className="text-4xl md:text-5xl font-black mb-12 text-white uppercase italic tracking-tighter"
         >
           Productos destacados
@@ -64,7 +66,12 @@ export default function ProductGrid() {
               onClick={() => setSelectedProduct(p)}
               className="relative aspect-square group bg-zinc-950 rounded-2xl overflow-hidden border border-white/5 shadow-xl cursor-pointer"
             >
-              <img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <img
+                src={p.image}
+                alt={p.name}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-6 text-center backdrop-blur-sm z-20">
                 <span className="bg-red-600 text-white text-[10px] md:text-xs py-2 px-6 rounded-full font-black uppercase italic tracking-widest">Ver detalle</span>
               </div>
@@ -79,13 +86,13 @@ export default function ProductGrid() {
 
       <AnimatePresence>
         {selectedProduct && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             // z-[150] asegura que esté por encima del Navbar (z-100)
             className="fixed inset-0 bg-black/95 backdrop-blur-md flex justify-center items-center z-[150] p-4"
             onClick={() => setSelectedProduct(null)}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
               className="bg-zinc-950 border border-white/10 rounded-3xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden relative shadow-2xl h-auto md:max-h-[90vh]"
@@ -98,7 +105,12 @@ export default function ProductGrid() {
               </button>
 
               <div className="md:w-1/2 h-64 md:h-full">
-                <img src={selectedProduct.image} className="w-full h-full object-cover" alt={selectedProduct.name} />
+                <img
+                  src={selectedProduct.image}
+                  className="w-full h-full object-cover"
+                  alt={selectedProduct.name}
+                  loading="lazy"
+                />
               </div>
 
               <div className="md:w-1/2 p-6 md:p-10 flex flex-col text-white">
@@ -108,13 +120,18 @@ export default function ProductGrid() {
                     {selectedProduct.description}
                   </p>
                 </div>
-                <div className="mt-auto border-t border-white/10 pt-6">
-                  <p className="text-3xl md:text-5xl font-black text-red-500 italic mb-6">${selectedProduct.price}</p>
-                  <button 
-                    onClick={() => handleWhatsAppBuy(selectedProduct)}
-                    className="w-full bg-red-600 text-white py-4 rounded-2xl font-black uppercase italic text-lg flex items-center justify-center gap-3 transition-transform active:scale-95"
+                <div className="flex flex-col sm:flex-row gap-4 mt-8 border-t border-white/10 pt-8 mt-auto">
+                  <button
+                    onClick={() => addToCart(selectedProduct)}
+                    className="flex-1 bg-white text-black py-4 px-2 rounded-2xl font-black uppercase italic text-[11px] md:text-sm flex items-center justify-center gap-2 transition-transform active:scale-95 hover:bg-gray-200"
                   >
-                    <ShoppingCart size={22} /> Comprar por WhatsApp
+                    <Plus size={16} /> Carrito
+                  </button>
+                  <button
+                    onClick={() => handleWhatsAppBuy(selectedProduct)}
+                    className="flex-1 bg-red-600 text-white py-4 px-2 rounded-2xl font-black uppercase italic text-[11px] md:text-sm flex items-center justify-center gap-2 transition-transform active:scale-95"
+                  >
+                    <ShoppingCart size={16} /> WhatsApp
                   </button>
                 </div>
               </div>

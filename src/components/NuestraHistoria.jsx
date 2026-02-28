@@ -29,6 +29,7 @@ export default function NuestraHistoria() {
         <img
           src={fondo}
           alt="Nuestra Historia"
+          loading="lazy"
           className="max-w-full md:max-w-[110%] max-h-full rounded-2xl shadow-2xl"
         />
         <div className="absolute inset-0 bg-black/50 rounded-2xl"></div>
@@ -46,7 +47,7 @@ export default function NuestraHistoria() {
         <h2 className="text-5xl md:text-6xl font-black mb-4 text-white uppercase italic tracking-tighter hover:text-red-600 transition-colors cursor-default drop-shadow-lg">
           Nuestra Historia
         </h2>
-        
+
         <p className="text-red-500 font-bold italic mb-6 text-lg md:text-xl uppercase tracking-wide">
           “La tradición que inspira, el estilo que transforma.”
         </p>
@@ -58,7 +59,7 @@ export default function NuestraHistoria() {
           Cada prenda es creada para quienes desean expresar su identidad auténtica y destacar en cualquier lugar, llevando consigo un pedazo de la cultura nipona. Creemos en la calidad, el detalle y la conexión profunda entre moda y significado.
         </p>
         <p className="text-white leading-relaxed mb-6 text-base md:text-lg font-medium">
-          Nuestro compromiso es ofrecer productos que no solo vistan, sino que cuenten historias y despierten emociones. Onimask es más que ropa, es una experiencia que une tradición y modernidad.
+          Nuestro compromiso es ofrecer productos que no solo vistan, sino que cuenten historias y despierten emociones. Japan es más que ropa, es una experiencia que une tradición y modernidad.
         </p>
       </motion.div>
     </section>

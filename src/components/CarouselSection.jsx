@@ -63,7 +63,7 @@ export default function CarouselSection() {
               <p className="text-gray-300 text-lg md:text-xl max-w-lg mb-8 leading-relaxed mx-auto md:mx-0 font-medium">
                 {slides[current].description}
               </p>
-              
+
               {/* BOTÓN AJUSTADO: Más pequeño como los demás */}
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -82,6 +82,7 @@ export default function CarouselSection() {
                 <img
                   src={slides[current].image}
                   alt={slides[current].title}
+                  loading="lazy"
                   className="rounded-2xl shadow-2xl max-h-[300px] md:max-h-[550px] object-cover w-full transition-transform duration-500 group-hover:scale-[1.02] relative z-10"
                 />
               </div>
@@ -110,9 +111,8 @@ export default function CarouselSection() {
           <button
             key={index}
             onClick={() => setCurrent(index)}
-            className={`transition-all duration-300 rounded-full ${
-              index === current ? "w-10 h-2 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]" : "w-2 h-2 bg-gray-600"
-            }`}
+            className={`transition-all duration-300 rounded-full ${index === current ? "w-10 h-2 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]" : "w-2 h-2 bg-gray-600"
+              }`}
           />
         ))}
       </div>
